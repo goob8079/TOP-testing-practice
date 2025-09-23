@@ -1,4 +1,4 @@
-const { capitalize, reverseString, calculator } = require('./practice');
+const { capitalize, reverseString, calculator, ceasarCipher } = require('./practice');
 
 test('First letter is capitalized', () => {
     expect(capitalize('hello')).toMatch(/Hello/);
@@ -16,3 +16,6 @@ test('Calculator', () => {
     expect(calculator.multiply(6, 3)).toBe(18);
 });
 
+test('Caeser Cipher', () => {
+    expect(ceasarCipher('HeLLo', 3)).toMatch(/KhOOr/);
+});
