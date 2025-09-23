@@ -55,11 +55,20 @@ function ceasarCipher(str, shift) {
 }
 
 function analyzeArray(arr) {
-    if (!arr.isArray()) {
+    if (!Array.isArray(arr)) {
         return 0;
     }
 
-    
+    let avg = (arr) => arr.reduce((prev, curr) => prev + curr) / arr.length;
+    let arrMin = Math.min(...arr);
+    let arrMax = Math.max(...arr);
+
+    return {
+        average: avg(arr),
+        min: arrMin,
+        max: arrMax,
+        length: arr.length 
+    }
 }
 
-module.exports = { capitalize, reverseString, calculator, ceasarCipher };
+module.exports = { capitalize, reverseString, calculator, ceasarCipher, analyzeArray };
